@@ -1,0 +1,198 @@
+$bg-media: #f5f2ec;
+$card-bg: #ffffff;
+$ink-primary: #1f1b18;
+$ink-muted: #5c5650;
+$border-light: #e7e1d8;
+$accent-terracotta: #7a3e1d;
+$font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+$font-serif: 'Cormorant Garamond', Georgia, serif;
+
+.catalogo-title {
+    font-family: $font-serif;
+    color: $ink-primary;
+}
+
+.catalogo-subtitle {
+    font-family: $font-sans;
+    color: $ink-muted;
+}
+
+.filter-pill {
+    border-radius: 999px;
+    border: 1px solid $border-light;
+    background-color: $card-bg;
+    color: $ink-primary;
+    font-family: $font-sans;
+    font-size: 0.85rem;
+    font-weight: 500;
+    padding: 0.35rem 0.9rem;
+
+    &.active,
+    &:hover {
+        background-color: $accent-terracotta;
+        border-color: $accent-terracotta;
+        color: #ffffff;
+    }
+}
+
+.product-card {
+    background-color: $card-bg;
+    border: 1px solid $border-light;
+    border-radius: 0.75rem;
+    padding: 0.85rem;
+    box-shadow: 0 8px 24px rgba(31, 27, 24, 0.05);
+}
+
+.product-media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    border-radius: 0.55rem;
+    overflow: hidden;
+    background-color: $bg-media;
+}
+
+.product-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.product-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: $ink-muted;
+    font-family: $font-sans;
+    font-size: 0.9rem;
+}
+
+.product-title {
+    font-family: $font-serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: $ink-primary;
+}
+
+.product-price {
+    font-family: $font-sans;
+    font-size: 1rem;
+    font-weight: 700;
+    color: $accent-terracotta;
+    white-space: nowrap;
+}
+
+.product-description {
+    font-family: $font-sans;
+    font-size: 0.9rem;
+    color: $ink-muted;
+    line-height: 1.4;
+}
+
+.btn-whatsapp {
+    background-color: #1f8a55;
+    border: 1px solid #1f8a55;
+    color: #ffffff;
+    font-family: $font-sans;
+    font-size: 0.88rem;
+    font-weight: 600;
+    padding: 0.55rem 1rem;
+    border-radius: 0.5rem;
+    text-decoration: none;
+
+    &:hover {
+        background-color: #166b41;
+        border-color: #166b41;
+        color: #ffffff;
+    }
+}
+
+.ver-mas-photo-btn {
+    position: absolute;
+    bottom: 0.65rem;
+    right: 41%;
+    z-index: 4;
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    border: 1px solid rgba(31, 27, 24, 0.14);
+    background-color: rgba(255, 255, 255, 0.92);
+    color: $ink-primary;
+    font-family: $font-sans;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(31, 27, 24, 0.14);
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+
+    &:hover {
+        background-color: $accent-terracotta;
+        border-color: $accent-terracotta;
+        color: #ffffff;
+    }
+
+    &:active {
+        transform: scale(0.97);
+    }
+}
+
+.detail-overlay {
+    position: absolute;
+    bottom: 0.65rem;
+    left: 6%;
+    z-index: 3;
+    padding: 0.7rem 0.85rem 2.95rem;
+    border: none !important;
+    outline: none !important;
+    border-radius: 0.65rem;
+    background-color: rgba(106, 97, 91, 0.78);
+    color: #ffffff;
+    font-family: $font-sans;
+    text-align: center;
+    backdrop-filter: blur(4px);
+    overflow-y: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    width: 86%;
+    min-height: 128px;
+    max-height: 56%;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+.detail-tag {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #f3c6ab;
+}
+
+.detail-description {
+    font-size: 0.9rem;
+    line-height: 1.35;
+    color: #ffffff;
+}
+
+.detail-list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    padding-bottom: 0.4rem;
+}
+
+.detail-list-item {
+    font-size: 0.88rem;
+    line-height: 1.35;
+    color: #ffffff;
+
+    &::before {
+        content: '• ';
+        color: #f3c6ab;
+    }
+}

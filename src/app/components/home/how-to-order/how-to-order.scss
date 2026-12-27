@@ -1,0 +1,78 @@
+// ==========================================
+// 1. TIPOGRAFÍAS Y VARIABLES DE COLOR
+// ==========================================
+$font-serif: 'Cormorant Garamond', Georgia, serif;
+$font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+$bg-order: #fbf8f3;
+$card-bg: #ffffff;
+$border-color: #e6e0d6;
+
+$ink-primary: #1f1b18;
+$ink-secondary: #68625c;
+$accent-terracotta: #8c3b19;
+$accent-sage: #4d6b58;
+
+// Contenido general
+.how-to-order {
+    background-color: $bg-order;
+    border-bottom: 1px solid $border-color;
+}
+
+//columna 1
+// Titulo de como hacer tu pedido
+.section-title {
+    font-family: $font-serif;
+    font-size: clamp(2.05rem, 3.4vw, 2.85rem);
+    font-weight: 500;
+    color: $ink-primary;
+    letter-spacing: -0.015em;
+}
+
+// Subtitulo de como hacer tu pedido
+.section-subtitle {
+    font-family: $font-sans;
+    font-size: 0.98rem;
+    line-height: 1.55;
+    color: $ink-secondary;
+    max-width: 640px;
+}
+
+// contenido de los card
+.step-card {
+    background-color: $card-bg;
+    border: 1px solid $border-color;
+    border-radius: 0.45rem;
+    padding: 1.75rem 1.65rem;
+}
+
+// Iconos de los card
+.step-icon {
+    font-size: 1.2rem;
+    line-height: 1;
+
+    &.icon-terracotta {
+        color: $accent-terracotta;
+    }
+
+    &.icon-sage {
+        color: $accent-sage;
+    }
+}
+
+//Columna 2 - Card 1
+//Titulo de Elige tu arreglo
+.step-title {
+    font-family: $font-sans;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: $ink-primary;
+}
+
+//Descripcion de Elige tu arreglo
+.step-description {
+    font-family: $font-sans;
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: $ink-secondary;
+}

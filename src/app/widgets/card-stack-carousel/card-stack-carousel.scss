@@ -1,0 +1,275 @@
+// Estilos base de Swiper y efecto baraja
+@use 'swiper/css';
+@use 'swiper/css/effect-cards';
+
+$bg-media: #f5f2ec;
+$card-bg: #ffffff;
+$ink-primary: #1f1b18;
+$ink-muted: #5c5650;
+$border-light: #e7e1d8;
+$accent-terracotta: #7a3e1d;
+$accent-soft: #f3e6dc;
+$font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+$font-serif: 'Cormorant Garamond', Georgia, serif;
+
+// Carrusel de tarjetas tipo baraja
+.hero-showcase {
+    max-width: 680px;
+}
+
+// CONTENEDOR DE TARJETAS VACÍO CUANDO NO HAY FLORES DESTACADOS
+.empty-featured {
+    width: 100%;
+    max-width: 420px;
+    height: clamp(390px, 68dvh, 560px);
+    padding: 1.5rem;
+    border: 1px dashed $border-light;
+    border-radius: 0.65rem;
+    background-color: $card-bg;
+    color: $ink-muted;
+    font-family: $font-sans;
+    font-size: 0.98rem;
+
+    @media (max-width: 575.98px) {
+        max-width: 290px;
+        height: 400px;
+    }
+}
+
+// Contenedor del Swiper-container
+.cards-swiper {
+    display: block;
+    width: 420px;
+    max-width: 100%;
+    height: clamp(390px, 68dvh, 560px);
+    overflow: visible;
+
+    @media (max-width: 575.98px) {
+        width: 290px;
+        height: 400px;
+    }
+}
+
+// Contenedor de cada tarjeta individual
+.card-slide {
+    width: 100% !important;
+    height: 100%;
+    border-radius: 0.65rem;
+    overflow: visible;
+}
+
+// Estilos de la tarjeta individual
+.featured-card {
+    background-color: $card-bg;
+    border: 1px solid $border-light;
+    border-radius: 0.65rem;
+    padding: 0.75rem 0.75rem 0.9rem;
+    height: 100%;
+    box-shadow: 0 12px 28px rgba(31, 27, 24, 0.08);
+}
+
+// Contenedor de la imagen destacada
+.featured-image-wrapper {
+    border-radius: 0.45rem;
+    overflow: hidden;
+    background-color: $bg-media;
+    min-height: 0;
+    width: 100%;
+    flex: 1 1 auto;
+}
+
+// Badge superior izquierdo "Destacado"
+.featured-badge {
+    position: absolute;
+    top: 0.65rem;
+    left: 0.65rem;
+    z-index: 2;
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
+    background-color: $accent-soft;
+    color: $accent-terracotta;
+    border: 1px solid rgba(122, 62, 29, 0.18);
+    font-family: $font-sans;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+}
+
+// Contenedor de texto cuando no hay imagen asignada
+.no-image-text {
+    width: auto;
+    height: 20% !important;
+    padding: 0.45rem 0.9rem;
+    background-color: #ece8e1;
+    color: $ink-muted;
+    font-family: $font-sans;
+    font-size: 0.88rem;
+    border-radius: 0.45rem;
+}
+
+// Estilos de la imagen destacada
+.featured-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+// Pie de foto con categoría, título, descripción y precio
+.featured-caption {
+    padding-inline: 0.2rem;
+    font-family: $font-sans;
+}
+
+.featured-category {
+    color: $accent-terracotta;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.featured-title {
+    color: $ink-primary;
+    font-family: $font-serif;
+    font-size: 1.35rem;
+    font-weight: 500;
+    line-height: 1.08;
+}
+
+
+.featured-price {
+    color: $accent-terracotta;
+    font-size: 1.05rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+}
+
+// Botón "Ver más" / "Cerrar" abajo sobre la foto (siempre encima del overlay)
+.ver-mas-photo-btn {
+    position: absolute;
+    bottom: 0.65rem;
+    z-index: 4;
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    border: 1px solid rgba(31, 27, 24, 0.14);
+    background-color: rgba(255, 255, 255, 0.92);
+    color: $ink-primary;
+    font-family: $font-sans;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(31, 27, 24, 0.14);
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+
+    &:hover {
+        background-color: $accent-terracotta;
+        border-color: $accent-terracotta;
+        color: #ffffff;
+    }
+
+    &:active {
+        transform: scale(0.97);
+    }
+}
+
+// Panel de detalle encima de la imagen (más transparente y sin botón X)
+.detail-overlay {
+    position: absolute;
+    bottom: 0.65rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    width: 86%;
+    min-height: 128px;
+    max-height: 56%;
+    padding: 0.7rem 0.85rem 2.95rem;
+    border: none !important;
+    outline: none !important;
+    border-radius: 0.65rem;
+    background-color: rgba(106, 97, 91, 0.58);
+    color: #ffffff;
+    font-family: $font-sans;
+    text-align: center;
+    backdrop-filter: blur(4px);
+    overflow-y: auto;
+    scrollbar-width: none; // Firefox
+    -ms-overflow-style: none; // Edge/IE
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+
+    @media (max-width: 575.98px) {
+        width: 90%;
+        min-height: 118px;
+        padding: 0.6rem 0.7rem 2.8rem;
+    }
+}
+
+.detail-tag {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #f3c6ab;
+}
+
+.detail-description {
+    font-size: 0.9rem;
+    line-height: 1.35;
+    color: #ffffff;
+
+    @media (max-width: 575.98px) {
+        font-size: 0.8rem;
+        line-height: 1.3;
+    }
+}
+
+.detail-list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.22rem;
+    padding-bottom: 0.4rem;
+}
+
+.detail-list-item {
+    font-size: 0.88rem;
+    line-height: 1.3;
+    color: #ffffff;
+
+    &::before {
+        content: '• ';
+        color: #f3c6ab;
+    }
+
+    @media (max-width: 575.98px) {
+        font-size: 0.78rem;
+        line-height: 1.25;
+    }
+}
+
+// Botón WhatsApp "Comprar" arriba del precio
+.wsp-buy-btn {
+    padding: 0.22rem 0.65rem;
+    border-radius: 999px;
+    border: 1px solid rgba(25, 135, 84, 0.25);
+    background-color: #1f8a55;
+    color: #ffffff;
+    font-family: $font-sans;
+    font-size: 0.72rem;
+    font-weight: 600;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+
+    &:hover {
+        background-color: #166b41;
+    }
+
+    &:active {
+        transform: scale(0.97);
+    }
+}

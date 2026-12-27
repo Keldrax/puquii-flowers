@@ -1,0 +1,21 @@
+<!-- Barra de navegación superior fija -->
+<nav class="navbar navbar-expand-lg border-bottom sticky-top custom-navbar" [class.scrolled]="scrolled()">
+    <div class="container-fluid px-3 px-md-4">
+
+        <!-- Función: mostrar logotipo y nombre de la marca -->
+        <a class="navbar-brand d-flex align-items-center gap-2 py-1 m-0" routerLink="/">
+            <img src="assets/logo.png" alt="Logo de Puquii Flower's" width="40" height="40"
+                class="brand-logo flex-shrink-0" />
+            <span class="brand-name fw-bold lh-1">Puquii Flower's</span>
+        </a>
+
+        <!-- Función: abrir chat directo de WhatsApp -->
+        <a (click)="obtenerUrlWhatsApp()"
+            class="btn btn-success d-inline-flex align-items-center gap-2 ms-auto flex-shrink-0"
+            aria-label="Contactar por WhatsApp">
+            <i class="bi bi-whatsapp" aria-hidden="true"></i>
+            <span>WhatsApp</span>
+        </a>
+
+    </div>
+</nav>

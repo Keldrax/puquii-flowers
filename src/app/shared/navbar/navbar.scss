@@ -1,0 +1,38 @@
+$font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+$bg-navbar: #e7e1d8;
+$bg-navbar-scrolled: #ffffff;
+$ink-nav: #111827;
+
+:host {
+    display: contents;
+}
+
+.custom-navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    background-color: $bg-navbar;
+    font-family: $font-sans;
+    transition: background-color 0.25s ease, box-shadow 0.25s ease;
+
+    &.scrolled {
+        background-color: $bg-navbar-scrolled;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    }
+
+    .navbar-brand {
+        text-decoration: none;
+    }
+
+    .brand-logo {
+        object-fit: contain;
+    }
+
+    .brand-name {
+        font-family: $font-sans;
+        font-size: 1.05rem;
+        color: $ink-nav;
+        max-width: 240px;
+    }
+}

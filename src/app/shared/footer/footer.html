@@ -1,0 +1,75 @@
+<!-- Footer: marca, redes sociales, contacto directo, ubicación y cierre -->
+<footer class="site-footer pt-4 pb-3">
+    <div class="container-fluid px-3 px-sm-4 px-xl-5">
+        <div class="row gy-4 align-items-start pb-4">
+
+            <!-- Columna 1: identidad de marca -->
+            <div class="col-12 col-md-6 col-lg-4">
+                <h3 class="footer-brand mb-2">Puquii Flower's</h3>
+                <p class="footer-text m-0">
+                    Cada detalle es hecho a mano: creamos flores eternas, ramos de maquillaje y arreglos
+                    totalmente personalizados. No hacemos ramos por hacer, creamos emociones y detalles que
+                    perduran para siempre.
+                </p>
+            </div>
+
+            <!-- Columna 2: redes sociales -->
+            <div class="col-12 col-md-6 col-lg-4">
+                <h4 class="footer-heading mb-2">Síguenos</h4>
+                <p class="footer-text mb-3">Conoce un poco más de nosotros en nuestras redes sociales</p>
+
+                <!-- Funcion: enlaces a perfiles oficiales de redes -->
+                <div class="d-flex flex-row flex-wrap gap-3">
+                    <a href="https://www.tiktok.com/@puquii_flowers" target="_blank" rel="noopener noreferrer"
+                        class="social-link d-inline-flex align-items-center gap-2"
+                        aria-label="Seguir a Puquii Flowers en TikTok">
+                        <i class="bi bi-tiktok" aria-hidden="true"></i>
+                        <span>TikTok</span>
+                    </a>
+
+                    <a href="https://www.facebook.com/profile.php?id=61596590930362" target="_blank"
+                        rel="noopener noreferrer" class="social-link d-inline-flex align-items-center gap-2"
+                        aria-label="Seguir a Puquii Flowers en Facebook">
+                        <i class="bi bi-facebook" aria-hidden="true"></i>
+                        <span>Puquii Flower's</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Columna 3: contacto directo por WhatsApp y ubicación -->
+            <div class="col-12 col-lg-4">
+                <div class="row gy-4">
+                    <div class="col-12 col-md-6 col-lg-12">
+                        <h4 class="footer-heading mb-2">Escríbenos por WhatsApp</h4>
+                        <!-- Función: enlaces directos a números de atención -->
+                        <div class="d-flex flex-row flex-wrap gap-3">
+                            <a (click)="contactoPrimario()" class="whatsapp-link d-inline-flex align-items-center gap-2"
+                                aria-label="Escribir al WhatsApp +51 944 699 603">
+                                <i class="bi bi-whatsapp" aria-hidden="true"></i>
+                                <span>+51 944 699 603</span>
+                            </a>
+
+                            <a (click)="contactoSecundario()"
+                                class="whatsapp-link d-inline-flex align-items-center gap-2"
+                                aria-label="Escribir al WhatsApp +51 907 410 549">
+                                <i class="bi bi-whatsapp" aria-hidden="true"></i>
+                                <span>+51 907 410 549</span>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-12">
+                        <h4 class="footer-heading mb-1">Nuestra Ubicación</h4>
+                        <p class="footer-text m-0">Nos encontramos en el distrito de Chorrillos y Villa El Salvador ·
+                            Entregas el mismo día</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Función: barra inferior de cierre y derechos de marca -->
+        <div
+            class="footer-bottom pt-3 d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2">
+            <span class="footer-legal">© 2026 Puquii Flower's. Todos los derechos reservados.</span>
+            <span class="footer-legal">Hecho a mano con dedicación</span>
+        </div>
+    </div>
+</footer>

@@ -1,0 +1,71 @@
+<!-- Carrusel tipo baraja de ramos destacados -->
+<div class="hero-showcase w-100 px-3 px-sm-5 py-4 py-lg-5">
+    @if (viewDestacados) {
+    <swiper-container #cardsSwiper class="cards-swiper" effect="cards" grab-cursor="true">
+        @for (list of getFLowerDestacados; track list.title) {
+        <swiper-slide class="card-slide">
+            <figure class="featured-card m-0 d-flex flex-column h-100">
+                <div
+                    class="featured-image-wrapper position-relative flex-grow-1 d-flex align-items-center justify-content-center">
+                    <span class="featured-badge">★ Destacado</span>
+
+                    @if (list.img && list.img.includes('https:')) {
+                    <img [src]="list.img" [alt]="list.title" class="featured-image" draggable="false" />
+                    } @else {
+                    <p class="no-image-text m-0 px-3 d-flex align-items-center justify-content-center text-center">
+                        no se asigno ninguna imagen
+                    </p>
+                    }
+
+                    @if (detalleAbierto === list.title) {
+                    <div class="detail-overlay d-flex flex-column justify-content-start gap-2">
+                        <div>
+                            <span class="detail-tag">Detalle</span>
+                        </div>
+
+                        @if (obtenerLineasDescripcion(list.description).length > 0) {
+                        <ul class="detail-list m-0 p-0 list-unstyled">
+                            @for (item of obtenerLineasDescripcion(list.description); track item) {
+                            <li class="detail-list-item">{{ item }}</li>
+                            }
+                        </ul>
+                        } @else {
+                        <p class="detail-description m-0">
+                            Sin descripción disponible por el momento.
+                        </p>
+                        }
+                    </div>
+                    }
+
+                    <button type="button" class="ver-mas-photo-btn"
+                        (click)="toggleDetalle(list.title); $event.stopPropagation()">
+                        {{ detalleAbierto === list.title ? 'Cerrar' : 'Ver más' }}
+                    </button>
+                </div>
+
+                <figcaption class="featured-caption pt-3">
+                    <span class="featured-category">Categoria</span>
+                    <div class="d-flex justify-content-end">
+                        <button type="button" class="wsp-buy-btn d-inline-flex align-items-center gap-1"
+                            aria-label="Comprar por WhatsApp" (click)="comprarPorWhatsapp(list, $event)">
+                            <i class="bi bi-whatsapp" aria-hidden="true"></i>
+                            <span>Comprar</span>
+                        </button>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center gap-3">
+                        <h3 class="featured-title m-0 text-truncate">{{ list.title }}</h3>
+                        <span class="featured-price ms-auto flex-shrink-0">S/ {{ list.price.toFixed(2) }}</span>
+                    </div>
+
+                </figcaption>
+
+            </figure>
+        </swiper-slide>
+        }
+    </swiper-container>
+    } @else {
+    <div class="empty-featured d-flex align-items-center justify-content-center text-center">
+        <p class="m-0">no hay flores destacados a mostrar</p>
+    </div>
+    }
+</div>

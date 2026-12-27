@@ -1,0 +1,123 @@
+<!-- Sección catálogo: filtros por categoría y listado de arreglos -->
+<section id="catalogo" class="catalogo-section py-5">
+    <div class="container-fluid px-3 px-sm-4 px-xl-5">
+
+        <!-- Cabecera y botones de filtro por categoría -->
+        <div class="row align-items-end gy-3 mb-4 pb-2 border-bottom catalogo-header">
+            <div class="col-12 col-lg-6">
+                <h2 class="catalogo-title mb-2">Nuestro catálogo</h2>
+                <p class="catalogo-subtitle m-0">
+                    Todos los arreglos incluyen tarjeta impresa con tu dedicatoria.
+                </p>
+            </div>
+
+            <div class="col-12 col-lg-6">
+                <div class="d-flex flex-wrap justify-content-lg-end gap-2" role="tablist"
+                    aria-label="Filtrar catálogo por categoría">
+                    @for (filtro of filtros(); track filtro.key) {
+                    <button type="button" class="btn filter-pill" [class.active]="categoriaActiva() === filtro.key"
+                        (click)="seleccionarCategoria(filtro.key)">
+                        {{ filtro.label }}
+                    </button>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- Grilla de arreglos paginados (10 por página) -->
+        @if (arreglosPaginados().length > 0) {
+        <div class="row g-4">
+            @for (arreglo of arreglosPaginados(); track $index) {
+            <div class="col-12 col-md-6 col-xl-4 d-flex">
+                <article class="product-card w-100 d-flex flex-column justify-content-between">
+                    <div>
+                        <!-- Foto del arreglo con overlay "Ver más" / "Cerrar" -->
+                        <div class="product-media mb-4">
+                            @if (arreglo.img) {
+                            <img [src]="arreglo.img" [alt]="arreglo.title" class="product-image" />
+                            } @else {
+                            <div class="product-placeholder p-4 text-center">
+                                <span>Sin imagen disponible</span>
+                            </div>
+                            }
+
+                            @if (detalleAbierto === $index) {
+                            <div class="detail-overlay d-flex flex-column justify-content-start gap-2">
+                                <div>
+                                    <span class="detail-tag">Detalle</span>
+                                </div>
+
+                                @if (obtenerLineasDescripcion(arreglo.description).length > 0) {
+                                <ul class="detail-list m-0 p-0 list-unstyled">
+                                    @for (item of obtenerLineasDescripcion(arreglo.description); track $index) {
+                                    <li class="detail-list-item">{{ item }}</li>
+                                    }
+                                </ul>
+                                } @else {
+                                <p class="detail-description m-0">
+                                    Sin descripción disponible por el momento.
+                                </p>
+                                }
+                            </div>
+                            }
+
+                            <button type="button" class="ver-mas-photo-btn"
+                                (click)="toggleDetalle($index); $event.stopPropagation()">
+                                {{ detalleAbierto === $index ? 'Cerrar' : 'Ver más' }}
+                            </button>
+                        </div>
+
+                        <!-- Nombre y precio del arreglo -->
+                        <div class="d-flex justify-content-between align-items-baseline gap-2 mb-2">
+                            <h3 class="product-title m-0">{{ arreglo.title }}</h3>
+                            <span class="product-price">
+                                {{ moneda() }}{{ formatearPrecio(arreglo.price) }}
+                            </span>
+                        </div>
+
+                    </div>
+
+                    <!-- Pedir por WhatsApp -->
+                    <div class="d-flex align-items-center gap-2 pt-1">
+                        <a (click)="obtenerUrlWhatsApp(arreglo)" target="_blank" rel="noopener noreferrer"
+                            class="btn btn-whatsapp flex-grow-1 d-inline-flex align-items-center justify-content-center gap-2">
+                            <i class="bi bi-chat-left-text" aria-hidden="true"></i>
+                            <span>Pedir por WhatsApp</span>
+                        </a>
+                    </div>
+                </article>
+            </div>
+            }
+        </div>
+
+        <!-- Controles de paginación -->
+        @if (totalPaginas() > 1) {
+        <nav class="d-flex flex-wrap justify-content-center align-items-center gap-2 mt-5"
+            aria-label="Paginación del catálogo">
+            <button type="button" class="btn filter-pill" [disabled]="paginaActual() === 1" (click)="paginaAnterior()">
+                Anterior
+            </button>
+
+            @for (num of paginas(); track num) {
+            <button type="button" class="btn filter-pill" [class.active]="paginaActual() === num"
+                (click)="irAPagina(num)">
+                {{ num }}
+            </button>
+            }
+
+            <button type="button" class="btn filter-pill" [disabled]="paginaActual() === totalPaginas()"
+                (click)="paginaSiguiente()">
+                Siguiente
+            </button>
+        </nav>
+        }
+        } @else {
+        <div class="text-center py-5">
+            <p class="catalogo-subtitle m-0">
+                No hay arreglos en esta categoría por el momento.
+            </p>
+        </div>
+        }
+
+    </div>
+</section>

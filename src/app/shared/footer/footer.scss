@@ -1,0 +1,113 @@
+// ==========================================
+// 1. VARIABLES DE COLOR Y TIPOGRAFÍA
+// ==========================================
+$bg-footer: #f7f3ec;
+$border-color: #e4ddd1;
+
+$ink-primary: #1f1b18;
+$ink-secondary: #68625c;
+$ink-muted: #827b74;
+$primary: #7a3619;
+$accent-sage: #4d6b58;
+
+$font-serif: 'Cormorant Garamond', Georgia, serif;
+$font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+
+// Funcion: contenedor general del pie de pagina
+.site-footer {
+    background-color: $bg-footer;
+    border-top: 1px solid $border-color;
+    font-family: $font-sans;
+}
+
+// Columna 1
+// Funcion: titulo de la marca en el footer
+.footer-brand {
+    font-family: $font-serif;
+    font-size: 1.55rem;
+    font-weight: 600;
+    color: $ink-primary;
+    line-height: 1.15;
+}
+
+// Funcion: textos descriptivos de la marca,redes y ubicacion
+.footer-text {
+    font-family: $font-sans;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: $ink-secondary;
+    max-width: 380px;
+    max-width: 100%;
+
+    @media (min-width: 992px) {
+        max-width: 380px;
+    }
+}
+
+// Funcion: Titulo de Siguenos,Escribenos por WhatsApp y Nuestra Ubicación
+.footer-heading {
+    font-family: $font-sans;
+    font-size: 1.02rem;
+    font-weight: 600;
+    color: $ink-primary;
+}
+
+// Columna 2
+// Funcion: enlaces a redes sociales con ícono y transicion
+.social-link {
+    width: fit-content;
+    font-family: $font-sans;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: $ink-secondary;
+    text-decoration: none;
+    transition: color 0.2s ease, transform 0.15s ease;
+
+    .bi {
+        font-size: 1rem;
+        color: $ink-primary;
+        transition: color 0.2s ease;
+    }
+
+    &:hover,
+    &:focus-visible {
+        color: $primary;
+        transform: translateX(2px);
+    }
+}
+
+// Columna 3
+// FunciOn: enlaces directos a números de WhatsApp
+.whatsapp-link {
+    width: fit-content;
+    font-family: $font-sans;
+    font-size: 0.9rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: $ink-secondary;
+    text-decoration: none;
+    transition: color 0.2s ease, transform 0.15s ease;
+
+    .bi {
+        font-size: 1rem;
+        color: $accent-sage;
+        transition: color 0.2s ease;
+    }
+
+    &:hover,
+    &:focus-visible {
+        color: $accent-sage;
+        transform: translateX(2px);
+    }
+}
+
+// Función: línea divisoria y textos legales de cierre
+.footer-bottom {
+    border-top: 1px solid $border-color;
+}
+
+.footer-legal {
+    font-size: 0.8rem;
+    color: $ink-muted;
+}
